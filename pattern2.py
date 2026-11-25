@@ -5068,3 +5068,92 @@ class Solution:
             else:
                 flips2 +=1
         return min(flips1,flips2)
+
+# Geek's Destination with Special Jump
+
+class Solution:
+    def minTime(self, a: int, b: int, d: int, l: int, r: int) -> int:
+        MOD = 10**9 + 7
+        cycle = a - b
+
+        # Minimum normal time to reach or pass position y
+        def normal_time(y):
+            if y <= a:
+                return y
+            jumps = (y - a + cycle - 1) // cycle
+            return y + 2 * b * jumps
+
+        normal = normal_time(d)
+
+        # Sum floor((a*i + b) / m), for i = 0 ... n-1
+        def floor_sum(n, m, aa, bb):
+            ans = 0
+
+            while True:
+                if aa >= m:
+                    ans += n * (n - 1) * (aa // m) // 2
+                    aa %= m
+
+                if bb >= m:
+                    ans += n * (bb // m)
+                    bb %= m
+
+                y = aa * n + bb
+
+                if y < m:
+                    break
+
+                n = y // m
+                bb = y % m
+                m, aa = aa, m
+
+            return ans
+
+        # Sum of normal_time(y) for all y in [L, R]
+        def sum_times(L, R):
+            if L > R:
+                return 0
+
+            total = (L + R) * (R - L + 1) // 2
+
+            start = max(L, a + 1)
+
+            if start <= R:
+                count = R - start + 1
+                q = start - a
+
+                extra = floor_sum(
+                    count, cycle, 1, q + cycle - 1
+                )
+
+                total += 2 * b * extra
+
+            return total
+
+        # Find the first jump length where using the jump
+        # is strictly faster than normal movement.
+        low, high = l, r + 1
+
+        while low < high:
+            mid = (low + high) // 2
+
+            if normal_time(d - mid) + 1 < normal:
+                high = mid
+            else:
+                low = mid + 1
+
+        first = low
+
+        # Jump lengths before 'first' use normal movement.
+        normal_count = first - l
+        ans = normal_count * normal
+
+        # Remaining jump lengths use the special jump.
+        if first <= r:
+            L = d - r
+            R = d - first
+            count = r - first + 1
+
+            ans += sum_times(L, R) + count
+
+        return ans % MOD

@@ -5157,3 +5157,14 @@ class Solution:
             ans += sum_times(L, R) + count
 
         return ans % MOD
+# Range Vowel Count Queries
+class Solution:
+    def countVowels(self, s: str, queries: list[list[int]]) -> list[int]:
+        vowels='aeiou'
+        prefix=[0]*(len(s)+1)
+        for i in range(len(s)):
+            prefix[i+1]=prefix[i]+(1 if s[i] in vowels else 0)
+        result=[]
+        for l,r in queries:
+            result.append(prefix[r+1]-prefix[l])
+        return result

@@ -5168,3 +5168,23 @@ class Solution:
         for l,r in queries:
             result.append(prefix[r+1]-prefix[l])
         return result
+
+# Path Exists Between Two Vertices
+class Solution:
+    def checkPath(self, adj: list[list[int]], u: int, v: int) -> bool:
+        visited = [False] * len(adj)
+
+        def dfs(node):
+            if node == v:
+                return True
+
+            visited[node] = True
+
+            for neighbor in adj[node]:
+                if not visited[neighbor]:
+                    if dfs(neighbor):
+                        return True
+
+            return False
+
+        return dfs(u)

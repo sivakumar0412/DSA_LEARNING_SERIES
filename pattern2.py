@@ -5188,3 +5188,29 @@ class Solution:
             return False
 
         return dfs(u)
+
+# Bipartite Graph
+class Solution:
+    def isBipartite(self, adj: list[list[int]]) -> bool:
+        n = len(adj)
+        color = [-1] * n
+
+        for start in range(n):
+            if color[start] != -1:
+                continue
+
+            stack = [start]
+            color[start] = 0
+
+            while stack:
+                node = stack.pop()
+
+                for neighbor in adj[node]:
+                    if color[neighbor] == -1:
+                        color[neighbor] = 1 - color[node]
+                        stack.append(neighbor)
+
+                    elif color[neighbor] == color[node]:
+                        return False
+
+        return True

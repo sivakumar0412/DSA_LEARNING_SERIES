@@ -5216,6 +5216,8 @@ class Solution:
         return True
 
 # Directed Graph Cycle "on my birthday"!
+
+
 class Solution:
     def isCyclic(self, adj: list[list[int]]) -> bool:
         n = len(adj)
@@ -5247,3 +5249,27 @@ class Solution:
                     stack.append((neighbor, 0))
 
         return False
+
+# Minimum Spanning Tree
+class Solution:
+    def primMST(self, adj: list[list[list[int]]]) -> int:
+        n=len(adj)
+        visited=[False]*n
+        key=[float('inf')]*n
+        key[0]=0
+        total_weight=0
+        for _ in range(n):
+            min_weight=float('inf')
+            u=-1
+            for i in range(n):
+                if not visited[i] and key[i]< min_weight:
+                    min_weight=key[i]
+                    u=i
+            if u==-1:
+                break
+            visited[u]=True
+            total_weight+=key[u]
+            for v,weight in adj[u]:
+                if not visited[v] and weight<key[v]:
+                    key[v]=weight
+        return total_weight

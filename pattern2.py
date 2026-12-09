@@ -5273,3 +5273,47 @@ class Solution:
                 if not visited[v] and weight<key[v]:
                     key[v]=weight
         return total_weight
+
+# Minimum Weight Cycle
+class Solution:
+    def findMinCycle(self, adj: list[list[list[int]]]) -> int:
+        n = len(adj)
+        INF = float('inf')
+
+        graph = [[INF] * n for _ in range(n)]
+
+        # Build the adjacency matrix
+        for u in range(n):
+            for v, w in adj[u]:
+                graph[u][v] = min(graph[u][v], w)
+
+        # Distance matrix
+        dist = [row[:] for row in graph]
+
+        ans = INF
+
+        for k in range(n):
+
+            # Check cycles before using vertex k as an intermediate
+            for i in range(k):
+                for j in range(i + 1, k):
+                    if (dist[i][j] != INF and
+                        graph[i][k] != INF and
+                        graph[k][j] != INF):
+
+                        ans = min(
+                            ans,
+                            dist[i][j] + graph[i][k] + graph[k][j]
+                        )
+
+            # Floyd-Warshall update
+            for i in range(n):
+                for j in range(n):
+                    if dist[i][k] != INF and dist[k][j] != INF:
+                        dist[i][j] = min(
+                            dist[i][j],
+                            dist[i][k] + dist[k][j]
+                        )
+
+        return int(ans)
+

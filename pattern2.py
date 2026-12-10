@@ -5317,3 +5317,33 @@ class Solution:
 
         return int(ans)
 
+
+# Shortest Cycle
+class Solution:
+    def shortCycle(self, adj: list[list[int]]) -> int:
+        n = len(adj)
+        ans = float('inf')
+
+        for start in range(n):
+            visited = [-1] * n
+            parent = [-1] * n
+            queue = [start]
+            front = 0
+
+            visited[start] = 0
+
+            while front < len(queue):
+                node = queue[front]
+                front += 1
+
+                for nei in adj[node]:
+                    if visited[nei] == -1:
+                        visited[nei] = visited[node] + 1
+                        parent[nei] = node
+                        queue.append(nei)
+
+                    elif parent[node] != nei:
+                        cycle_length = visited[node] + visited[nei] + 1
+                        ans = min(ans, cycle_length)
+
+        return -1 if ans == float('inf') else ans

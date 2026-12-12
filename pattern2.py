@@ -5347,3 +5347,40 @@ class Solution:
                         ans = min(ans, cycle_length)
 
         return -1 if ans == float('inf') else ans
+
+# Minimum Height Roots
+class Solution:
+    def minHeightRoot(self, adj: list[list[int]]) -> list[int]:
+        n = len(adj)
+
+        if n <= 2:
+            return list(range(n))
+
+        degree = [len(adj[i]) for i in range(n)]
+        queue = []
+
+        # Add all leaf nodes
+        for i in range(n):
+            if degree[i] == 1:
+                queue.append(i)
+
+        remaining = n
+        front = 0
+
+        # Remove leaves layer by layer
+        while remaining > 2:
+            size = len(queue) - front
+            remaining -= size
+
+            for _ in range(size):
+                node = queue[front]
+                front += 1
+
+                for nei in adj[node]:
+                    degree[nei] -= 1
+
+                    if degree[nei] == 1:
+                        queue.append(nei)
+
+        return queue[front:]
+        

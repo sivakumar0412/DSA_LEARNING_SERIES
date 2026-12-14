@@ -5384,3 +5384,83 @@ class Solution:
 
         return queue[front:]
         
+# Reachable Rooms
+class Solution:
+    def reachableRooms(self, n: int, gates: list[list[int]]) -> int:
+        adj = [[] for _ in range(n)]
+        rev = [[] for _ in range(n)]
+
+        for u, v in gates:
+            u -= 1
+            v -= 1
+            adj[u].append(v)
+            rev[v].append(u)
+
+        # First DFS: calculate finishing order
+        visited = [False] * n
+        order = []
+
+        for start in range(n):
+            if not visited[start]:
+                stack = [(start, 0)]
+                visited[start] = True
+
+                while stack:
+                    node, i = stack[-1]
+
+                    if i < len(adj[node]):
+                        nei = adj[node][i]
+                        stack[-1] = (node, i + 1)
+
+                        if not visited[nei]:
+                            visited[nei] = True
+                            stack.append((nei, 0))
+                    else:
+                        order.append(node)
+                        stack.pop()
+
+        # Second DFS: find SCCs in reversed graph
+        visited = [False] * n
+        component = [-1] * n
+        sizes = []
+        comp_count = 0
+
+        for start in reversed(order):
+            if not visited[start]:
+                stack = [start]
+                visited[start] = True
+                size = 0
+
+                while stack:
+                    node = stack.pop()
+                    component[node] = comp_count
+                    size += 1
+
+                    for nei in rev[node]:
+                        if not visited[nei]:
+                            visited[nei] = True
+                            stack.append(nei)
+
+                sizes.append(size)
+                comp_count += 1
+
+        # Count SCCs with outgoing edges to other SCCs
+        outgoing = [False] * comp_count
+
+        for u, v in gates:
+            u -= 1
+            v -= 1
+
+            if component[u] != component[v]:
+                outgoing[component[u]] = True
+
+        # Find the unique sink SCC
+        sink_count = 0
+        answer = 0
+
+        for i in range(comp_count):
+            if not outgoing[i]:
+                sink_count += 1
+                answer = sizes[i]
+
+        return answer if sink_count == 1 else 0

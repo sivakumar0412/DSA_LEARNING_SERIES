@@ -5385,6 +5385,8 @@ class Solution:
         return queue[front:]
         
 # Reachable Rooms
+
+
 class Solution:
     def reachableRooms(self, n: int, gates: list[list[int]]) -> int:
         adj = [[] for _ in range(n)]
@@ -5464,3 +5466,22 @@ class Solution:
                 answer = sizes[i]
 
         return answer if sink_count == 1 else 0
+
+# Level of Node
+class Solution:
+    def nodeLevel(self, adj: list[list[int]], x: int) -> int:
+        n=len(adj)
+        visited=[False]*n
+        queue=[(0,0)]
+        visited[0]=True
+        front=0
+        while front<len(queue):
+            node,level=queue[front]
+            front+=1
+            if node==x:
+                return level
+            for nei in adj[node]:
+                if not visited[nei]:
+                    visited[nei]=True
+                    queue.append((nei,level+1))
+        return -1

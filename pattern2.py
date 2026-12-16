@@ -5485,3 +5485,50 @@ class Solution:
                     visited[nei]=True
                     queue.append((nei,level+1))
         return -1
+
+# Euler Circuit and Path
+class Solution:
+    def isEulerCircuit(self, adj):
+        n = len(adj)
+
+        # Count odd-degree vertices
+        odd = 0
+        for i in range(n):
+            if len(adj[i]) % 2 != 0:
+                odd += 1
+
+        # Check connectivity of all non-isolated vertices
+        visited = [False] * n
+        start = -1
+
+        for i in range(n):
+            if len(adj[i]) > 0:
+                start = i
+                break
+
+        if start == -1:
+            return 2
+
+        queue = [start]
+        visited[start] = True
+        front = 0
+
+        while front < len(queue):
+            node = queue[front]
+            front += 1
+
+            for nei in adj[node]:
+                if not visited[nei]:
+                    visited[nei] = True
+                    queue.append(nei)
+
+        for i in range(n):
+            if len(adj[i]) > 0 and not visited[i]:
+                return 0
+
+        if odd == 0:
+            return 2
+        elif odd == 2:
+            return 1
+        else:
+            return 0

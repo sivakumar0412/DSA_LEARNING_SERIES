@@ -5532,3 +5532,53 @@ class Solution:
             return 1
         else:
             return 0
+
+# Shortest Path from Source to Destination
+import heapq
+
+class Solution:
+    def shortestPath(self, adj, src, dest):
+        n = len(adj)
+        INF = float('inf')
+
+        dist = [INF] * (n + 1)
+        dist[dest] = 0
+
+        pq = [(0, dest)]
+
+        # Dijkstra from destination
+        while pq:
+            d, u = heapq.heappop(pq)
+
+            if d != dist[u]:
+                continue
+
+            for v, w in adj[u - 1]:
+                new_dist = d + w
+
+                if new_dist < dist[v]:
+                    dist[v] = new_dist
+                    heapq.heappush(pq, (new_dist, v))
+
+        if dist[src] == INF:
+            return [-1]
+
+        # Construct lexicographically smallest shortest path
+        path = [src]
+        u = src
+
+        while u != dest:
+            nxt = -1
+
+            for v, w in adj[u - 1]:
+                if w + dist[v] == dist[u]:
+                    if nxt == -1 or v < nxt:
+                        nxt = v
+
+            if nxt == -1:
+                return [-1]
+
+            path.append(nxt)
+            u = nxt
+
+        return path

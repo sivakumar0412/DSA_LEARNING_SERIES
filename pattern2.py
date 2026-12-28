@@ -5628,3 +5628,32 @@ class Solution:
             ans = max(ans, right - left + 1)
 
         return ans
+
+# Sum of Subarray Ranges
+class Solution:
+    def subarrayRanges(self, arr: list[int]) -> int:
+        # code here
+        n=len(arr)
+        def sum_max():
+            stack=[]
+            total=0
+            for i in range(n+1):
+                while stack and (i==n or arr[stack[-1]]<arr[i]):
+                    mid=stack.pop()
+                    left=stack[-1] if stack else -1
+                    right=i
+                    total+=arr[mid]*(mid-left)*(right-mid)
+                stack.append(i)
+            return total
+        def sum_min():
+            stack=[]
+            total=0
+            for i in range(n+1):
+                while stack and (i==n or arr[stack[-1]]>arr[i]):
+                    mid=stack.pop()
+                    left=stack[-1] if stack else -1
+                    right=i
+                    total +=arr[mid]*(mid-left)*(right-mid)
+                stack.append(i)
+            return total
+        return sum_max() - sum_min()

@@ -5657,3 +5657,17 @@ class Solution:
                 stack.append(i)
             return total
         return sum_max() - sum_min()
+
+
+# Initial Arrangement of Cards
+
+
+class Solution:
+    def rotation(self, n: int) -> list[int]:
+        # code here
+        deck = deque()
+        for k in range(n, 0, -1):
+            deck.appendleft(k)
+            deck.rotate(k)
+        return list(deck)
+

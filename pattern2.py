@@ -5687,3 +5687,18 @@ class Solution:
                 tails[pos] = num
 
         return len(tails)
+# Subarrays with Max in Range
+class Solution:
+    def countSubarrays(self, arr: list[int], l: int, r: int) -> int:
+        # code here
+        def count(limit):
+            total=0
+            length=0
+            for num in arr:
+                if num <=limit:
+                    length+=1
+                    total+=length
+                else:
+                    length=0
+            return total
+        return count(r)-count(l-1)
